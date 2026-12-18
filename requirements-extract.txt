@@ -1,0 +1,4 @@
+# only for the scripts that download satellite data
+rasterio
+requests
+numcodecs<0.16

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>PADDY: Separating Temporal Trends from Crop Signal in Rice Yield Prediction</title>
+  <meta name="description" content="Four checks that show whether satellite data add information about rice yield or only identify the year.">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <meta name="theme-color" content="#123f4a">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/paddy.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+<nav class="paddy-nav" aria-label="Sections"><div class="inner">
+  <a class="brand" href="#top">PADDY</a>
+  <div class="links"><a href="#tldr">TL;DR</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#districts">Districts</a><a href="#reproduce">Data and code</a><a href="#BibTeX">BibTeX</a><a href="#license">License</a></div>
+</div></nav>
+
+<section class="hero paddy-hero" id="top"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+  <div class="badge-row"><span class="pill"><i class="fas fa-user-secret"></i> Under double-blind review</span></div>
+  <h1 class="title is-1 publication-title"><span class="grad-text">PADDY</span>: Separating Temporal Trends from Crop Signal in Rice Yield Prediction</h1>
+  <div class="is-size-5 publication-authors"><span class="author-block">Anonymous Authors</span></div>
+  <div class="publication-links" style="margin-top:1rem">
+    <span class="link-block"><a href="#reproduce" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-code"></i></span><span>Code</span></a></span>
+    <span class="link-block"><a href="#data" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-database"></i></span><span>Data</span></a></span>
+    <span class="link-block"><a href="#districts" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-map"></i></span><span>District map</span></a></span>
+    <span class="link-block"><a href="#BibTeX" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span>
+  </div>
+  <div class="stat-strip">
+    <div class="stat"><div class="num">64</div><div class="lbl">Districts of Bangladesh</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">Checks for any satellite input</div></div>
+    <div class="stat"><div class="num">18.3%</div><div class="lbl">Yield variation explained by the year alone</div></div>
+    <div class="stat"><div class="num">11.4%</div><div class="lbl">Yield variation explained by AlphaEarth</div></div>
+  </div>
+</div></div></section>
+
+<section class="section is-tint" id="tldr"><div class="container"><div class="hypo">
+  <div class="hd"><i class="fas fa-lightbulb"></i> TL;DR</div>
+  <div class="bd">Satellite embeddings appear to predict Boro rice yield, but they mostly identify the <b>year</b>. The calendar explains more yield variation than any of them, and adding satellite data to the calendar does not reliably reduce the error.</div>
+</div></div></section>
+
+<section class="section" id="abstract"><div class="container is-max-desktop">
+  <div class="has-text-centered"><span class="sec-kicker">Overview</span><h2 class="title is-3">Abstract</h2></div>
+  <div class="content has-text-justified"><p>Boro rice yield in Bangladesh is commonly estimated from satellite vegetation indices, and recent yield studies use embeddings from Earth foundation models. Standard validation does not show whether these inputs describe differences between districts or only identify the year, because yield changes across the whole country over time. We introduce <b>PADDY</b> (Placebo And Detrending Diagnostics for Yield), a set of four checks that separate district-specific crop signal from this shared time trend. In held-out districts, AlphaEarth embeddings explain 11.4% of the yield variation, compared with 3.1% for the Normalized Difference Vegetation Index (NDVI), but the calendar year alone explains 18.3%. These embeddings name the year of an unseen district with 99.8% accuracy, and their linear skill disappears after the seven directions that encode the year are removed. Satellite features added to the calendar do not reliably reduce the error. For a held-out year, the average yield of the adjacent seasons reduces the error of a trend baseline by 23% without satellite data. We recommend that satellite yield models report their gain over the calendar and over yield history.</p></div>
+</div></section>
+
+<section class="section is-tint" id="method"><div class="container"><div class="story">
+  <div class="has-text-centered" style="margin-bottom:1.6rem"><span class="sec-kicker">Method</span><h2 class="title is-3">Four checks for a satellite input</h2><p class="lead-1">Yield and satellite data both change across the whole country over time. PADDY separates this shared trend from the differences between districts.</p></div>
+  <div class="fig-card wide"><a href="static/images/overview.png" target="_blank"><img src="static/images/overview.png" alt="Overview of PADDY: satellite data and official yields form a district-year panel, the shared yearly average is separated, and four checks locate the source of skill" loading="lazy"></a><p class="description has-text-centered"><b class="fl">Overview of PADDY.</b> Cells show yield above (green) or below (orange) the average in five districts.</p></div>
+  <div class="table-container"><table class="table res is-fullwidth"><thead><tr><th>Check</th><th>Question</th></tr></thead><tbody>
+    <tr><td class="model">1. Slope decomposition</td><td style="white-space:normal">How much of the slope comes from changes that all districts share?</td></tr>
+    <tr><td class="model">2. Calendar baseline</td><td style="white-space:normal">Do satellite data improve on a model that knows only the year?</td></tr>
+    <tr><td class="model">3. Removal of the year</td><td style="white-space:normal">Does any skill remain after the year is taken out of the features?</td></tr>
+    <tr><td class="model">4. Exchange between districts</td><td style="white-space:normal">Do the data of another district work equally well?</td></tr>
+  </tbody></table></div>
+</div></div></section>
+
+<section class="section" id="results"><div class="container"><div class="story">
+  <div class="has-text-centered" style="margin-bottom:1.6rem"><span class="sec-kicker">Results</span><h2 class="title is-3">What satellite data add to the calendar</h2></div>
+  <h3 class="sub">The checks, one input at a time</h3><p class="take">AlphaEarth data from another district explain more yield variation than data from the correct district.</p>
+  <div class="chart-card"><h4 class="ch-title">Yield variation explained in held-out districts</h4><p class="ch-sub muted">61 districts, 2017 to 2024, ridge regression. Choose an input and hover over the bars.</p><div id="c-checks"></div></div>
+  <h3 class="sub">Where the skill of the embeddings lies</h3><p class="take">Seven directions encode the year, and they hold almost all of the linear skill.</p>
+  <div class="res-wrap"><div class="table-container"><table class="table res is-fullwidth"><thead><tr><th>Yield variation explained</th><th>All features</th><th>Year directions</th><th>Rest</th></tr></thead><tbody id="t-sub"></tbody></table></div></div>
+  <h3 class="sub">NDVI in all 64 districts</h3><p class="take">The positive slope becomes negative once year effects are included, for every crop mask.</p>
+  <div class="chart-card"><h4 class="ch-title">Yield change (t/ha) per standard deviation of mean NDVI</h4><p class="ch-sub muted">64 districts, 2016 to 2024. Lines show two standard errors.</p><div id="c-slopes"></div></div>
+  <h3 class="sub">Yield history as a baseline</h3><p class="take">For a held-out year, the average of the adjacent seasons is as accurate as a Gaussian process with satellite features.</p>
+  <div class="chart-card"><h4 class="ch-title">Change of the yield error from the baseline (t/ha)</h4><p class="ch-sub muted">Values to the left of the dashed line are better. Lines show 95% intervals.</p><div id="c-errors"></div></div>
+</div></div></section>
+
+<section class="section is-tint" id="districts"><div class="container"><div class="story">
+  <div class="has-text-centered" style="margin-bottom:1.2rem"><span class="sec-kicker">Explore</span><h2 class="title is-3">Yield and NDVI in every district</h2><p class="lead-1">Select a district on the map. Remove the yearly average to see what is left after the shared trend is taken out.</p></div>
+  <div class="chart-card"><div id="c-map"></div></div>
+  <p class="table-legend has-text-centered">Yield: 2016 to 2024. NDVI: MODIS MOD13Q1 over cropland, 2016 to 2025. The 2025 NDVI is not used in the paper.</p>
+</div></div></section>
+
+<section class="section" id="reproduce"><div class="container"><div class="story">
+  <div class="has-text-centered" style="margin-bottom:1.2rem"><span class="sec-kicker">Open science</span><h2 class="title is-3">Data and code</h2><p class="lead-1">The repository contains every input table, script and stored result.</p></div>
+  <div class="bib-wrap"><pre><code>pip install -r requirements.txt
+python results/verify.py     # check the main numbers in a few seconds
+bash code/run_all.sh         # rebuild every result from data/</code></pre></div>
+  <div class="table-container" id="data" style="margin-top:1.4rem"><table class="table res is-fullwidth"><thead><tr><th>Data file</th><th>Contents</th></tr></thead><tbody>
+    <tr><td><a href="data/ndvi_modis_64districts_2016_2025.csv" download>ndvi_modis_64districts_2016_2025.csv</a></td><td style="white-space:normal">Peak, mean and integrated NDVI, 64 districts, 10 seasons, five masks</td></tr>
+    <tr><td><a href="data/yield_weather64.csv" download>yield_weather64.csv</a></td><td style="white-space:normal">Official rice yields and seasonal weather, 64 districts</td></tr>
+    <tr><td><a href="data/alphaearth_district.csv" download>alphaearth_district.csv</a></td><td style="white-space:normal">AlphaEarth embeddings averaged over each district (64 dimensions)</td></tr>
+    <tr><td><a href="data/tessera_district.csv" download>tessera_district.csv</a></td><td style="white-space:normal">TESSERA embeddings averaged over Boro patches (128 dimensions)</td></tr>
+  </tbody></table></div>
+</div></div></section>
+
+<section class="section is-tint" id="BibTeX"><div class="container is-max-desktop">
+  <div class="has-text-centered"><h2 class="title is-3">BibTeX</h2></div>
+  <div class="bib-wrap"><button id="copyBib" class="copy-btn" type="button"><i class="far fa-copy"></i> Copy</button><pre><code id="bibtex">@misc{paddy2026,
+  title  = {PADDY: Separating Temporal Trends from Crop Signal in Rice Yield Prediction},
+  author = {Anonymous Authors},
+  year   = {2026},
+  note   = {Under review}
+}</code></pre></div>
+</div></section>
+
+<section class="section" id="license"><div class="container"><div class="story">
+  <div class="has-text-centered"><h2 class="title is-3">License and sources</h2></div>
+  <div class="content"><p>Code: MIT. Results: CC BY 4.0. Page layout: CC BY-SA 4.0. Each data source keeps its own license, which <code>LICENSE.md</code> lists. Yields come from the Bangladesh Bureau of Statistics through a published compilation (Mendeley Data, <a href="https://doi.org/10.17632/h94z4ftts2.1">10.17632/h94z4ftts2.1</a>). The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. District boundaries come from geoBoundaries.</p></div>
+</div></div></section>
+
+<footer class="footer"><div class="container"><div class="content has-text-centered"><p>The page layout derives from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> and the <a href="https://nerfies.github.io">Nerfies</a> project page, and is licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div></div></footer>
+<script src="static/js/data.js"></script>
+<script src="static/js/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\caption{Yield error (RMSE, t/ha) in 61 districts, 2017--2024, change from the baseline, and 95\% interval (bold: below zero).}
+\label{tab:main}\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccc}\toprule
+& \multicolumn{2}{c}{Held-out districts} & \multicolumn{2}{c}{Held-out years} & \multicolumn{2}{c}{Later years}\\
+Input & RMSE & Change & RMSE & Change & RMSE & Change\\\midrule
+Baseline (calendar or trend) & 0.196 & -- & 0.221 & -- & 0.244 & --\\
+\rowcolor{black!8}\multicolumn{7}{l}{\textit{Satellite features alone}}\\
+NDVI (3 metrics), ridge & 0.217 & +0.021 [0.009, 0.033] & -- & -- & -- & --\\
+NDVI (12 dates), ridge & 0.213 & +0.017 [0.007, 0.027] & -- & -- & -- & --\\
+TESSERA, ridge & 0.197 & +0.002 [$-$0.005, 0.008] & -- & -- & -- & --\\
+AlphaEarth, ridge & 0.204 & +0.008 [0.004, 0.012] & -- & -- & -- & --\\
+AlphaEarth, random forest & 0.195 & $-$0.001 [$-$0.006, 0.004] & -- & -- & -- & --\\
+AlphaEarth, support vector machine & 0.197 & +0.002 [$-$0.004, 0.007] & -- & -- & -- & --\\
+\rowcolor{black!8}\multicolumn{7}{l}{\textit{Baseline + satellite features}}\\
+NDVI (3 metrics), ridge & 0.195 & $-$0.001 [$-$0.005, 0.003] & 0.222 & +0.001 [$-$0.001, 0.003] & 0.244 & 0.000 [$-$0.001, 0.001]\\
+NDVI (12 dates), ridge & 0.198 & +0.002 [0.001, 0.003] & 0.222 & 0.000 [0.000, 0.001] & 0.261 & +0.016 [0.011, 0.023]\\
+TESSERA, ridge & 0.196 & +0.001 [$-$0.001, 0.003] & 0.229 & +0.007 [0.001, 0.013] & 0.381 & +0.137 [0.104, 0.171]\\
+AlphaEarth, ridge & 0.198 & +0.003 [0.000, 0.005] & 0.223 & +0.002 [0.000, 0.003] & 0.394 & +0.149 [0.117, 0.185]\\
+AlphaEarth, random forest & 0.194 & $-$0.002 [$-$0.008, 0.004] & -- & -- & -- & --\\
+AlphaEarth, support vector machine & 0.198 & +0.002 [0.000, 0.004] & -- & -- & -- & --\\
+\rowcolor{black!8}\multicolumn{7}{l}{\textit{Yield history, without satellite data}}\\
+Adjacent seasons (average) & -- & -- & \textbf{0.171} & $-$0.051 [$-$0.082, $-$0.019] & 0.228 & $-$0.016 [$-$0.046, 0.019]\\
+Trend + first-order autoregression & -- & -- & \textbf{0.192} & $-$0.029 [$-$0.043, $-$0.014] & 0.241 & $-$0.003 [$-$0.011, 0.005]\\
+Gaussian process (geography) & 0.191 & $-$0.004 [$-$0.011, 0.003] & \textbf{0.172} & $-$0.049 [$-$0.074, $-$0.025] & 0.232 & $-$0.012 [$-$0.037, 0.016]\\
+\rowcolor{black!8}\multicolumn{7}{l}{\textit{Gaussian process (geography) + satellite features}}\\
+NDVI (12 dates) & 0.192 & $-$0.004 [$-$0.010, 0.003] & \textbf{0.174} & $-$0.048 [$-$0.073, $-$0.023] & 0.244 & $-$0.001 [$-$0.028, 0.031]\\
+TESSERA & 0.192 & $-$0.004 [$-$0.011, 0.003] & \textbf{0.172} & $-$0.050 [$-$0.074, $-$0.025] & 0.233 & $-$0.011 [$-$0.035, 0.016]\\
+AlphaEarth & 0.192 & $-$0.004 [$-$0.010, 0.003] & \textbf{0.173} & $-$0.049 [$-$0.074, $-$0.024] & 0.233 & $-$0.012 [$-$0.036, 0.015]\\
+\bottomrule\end{tabular}\end{table*}
